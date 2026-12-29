@@ -557,7 +557,10 @@ body{padding-top:var(--toph,calc(60px + env(safe-area-inset-top,0px)))!important
 .x-h1l{margin:0 0 18px;line-height:0}
 .x-lockup{width:min(78vw,520px);height:auto;filter:drop-shadow(0 6px 30px #000c)}
 .x-brand .x-mark{display:none}
-.x-brandimg{height:30px;width:auto;display:block}
+.x-brandimg{height:30px;width:auto;max-width:none;flex-shrink:0;display:block}
+#x .x-brand,#x .x-lang,#x .x-lock{flex-shrink:0}
+@media(min-width:900px){#x .x-dnav{gap:0}#x .x-dnav button{padding:8px 9px;font-size:12px;letter-spacing:.1em}}
+@media(min-width:900px) and (max-width:1019px){#x .x-lock span{display:none}#x .x-lock{padding:9px}}
 .x-hero .x-eye{color:#d0d0d0}
 .x-hero .x-scroll{z-index:2}
 .x-reelbox{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #ffffff1f;background:#000;box-shadow:0 30px 60px #000c;margin-top:16px}
