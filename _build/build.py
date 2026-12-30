@@ -24,6 +24,9 @@ for bid in used:
 for f in list(have.values()):
     if os.path.splitext(f)[0] not in used: os.remove(os.path.join(AD, f))
 
+# le cifre dei livelli sponsor (area riservata) non vanno nel codice pubblico
+h = re.sub(r"'(Base|Premium|Platinum|Main) [\d.]+ €'", r"'\1'", h)
+
 # head tags
 head = f'''<script>window.__3PP_STANDALONE=true</script>
 <meta name="description" content="3 Points Productions · casa di produzione cinematografica italo-americana in Sicilia. Listino, preventivi, progetti, laboratori nelle scuole e contatti.">
