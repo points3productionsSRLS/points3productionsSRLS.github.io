@@ -589,6 +589,8 @@ body{padding-top:var(--toph,calc(60px + env(safe-area-inset-top,0px)))!important
 .x-tl{display:grid;border-top:1px solid #ffffff1a}.x-tl>div{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid #ffffff1a}.x-tl b{font:600 20px/1.2 var(--fh)}.x-tl p{margin:0;color:var(--cr2);max-width:64ch}
 .x-fhero{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:120px 0 34px;overflow:hidden}.x-fhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.x-fhero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 20%,#000c 65%,#000)}#x .x-fhero .x-wrap{position:relative;z-index:1;width:100%}.x-fhero .x-eye{color:#d0d0d0}
 .x-f2k{display:grid;gap:14px}.x-f2k .x-fig{margin:0}.x-f2k .x-fig img{height:300px;object-fit:cover}@media(min-width:760px){.x-f2k{grid-template-columns:1.8fr 1fr}.x-f2k .x-fig img{height:360px}}
+@media(min-width:900px) and (max-width:1239px){#x .x-lock span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#x .x-dnav button{letter-spacing:.06em;padding:8px 7px;font-size:11.5px;white-space:nowrap}}@media(min-width:1240px){#x .x-dnav button{white-space:nowrap}#x .x-top .x-wrap{max-width:1240px}}
+@media(max-width:899px){#x .x-tabs{padding-left:2px;padding-right:2px}#x .x-tabs button{min-width:0;flex:1 1 auto}#x .x-tabs button span{font-size:clamp(8.5px,2.35vw,10px);letter-spacing:0}}
 /* ===== TRAPANI FILM FESTIVAL: pagina di presentazione (prefisso tf-) ===== */
 #tf{color:var(--cr2);font-size:16px;line-height:1.65}
 #tf p{margin:12px 0;max-width:70ch}#tf b{color:var(--cr);font-weight:600}#tf a{color:var(--cr);text-underline-offset:3px}
@@ -1368,6 +1370,7 @@ window.x3lang=l=>{if(view=='lavora')jobKeep();LANG=l;LS.set('lang',l);try{docume
 try{document.documentElement.lang=LANG}catch(e){}
 
 const IC={
+ fest:'<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M10 18h4"/></svg>',
  home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
  list:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
  quote:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>',
@@ -1418,9 +1421,9 @@ window.x3go=go;
 /* ---------- shell pubblico ---------- */
 function showPub(){$('#x').hidden=false;const o=$('#ops');if(o)o.hidden=true;drawShell();drawView();tellSite()}
 function drawShell(){
- const T=[['home',$t('Home','Home'),IC.home],['listino',$t('Listino','Rates'),IC.list],['preventivo',$t('Preventivo','Quote'),IC.quote],['portfolio',$t('Progetti','Projects'),IC.proj],['scuole',$t('Scuole','Schools'),IC.edu],['contatti',$t('Contatti','Contact'),IC.cont]];
+ const T=[['home',$t('Home','Home'),IC.home],['listino',$t('Listino','Rates'),IC.list],['preventivo',$t('Preventivo','Quote'),IC.quote],['portfolio',$t('Progetti','Projects'),IC.proj],['festival','Trapani Film Festival',IC.fest,'Festival'],['scuole',$t('Scuole','Schools'),IC.edu],['contatti',$t('Contatti','Contact'),IC.cont]];
  const n=cartCount();
- $('#x-tabs').innerHTML=T.map(([k,l,i])=>`<button class="${k==view?'on':''}" onclick="x3go('${k}')">${i}<span>${l}</span>${k=='preventivo'&&n?`<em class="x-badge">${n}</em>`:''}</button>`).join('');
+ $('#x-tabs').innerHTML=T.map(([k,lf,i,l=lf])=>`<button class="${k==view?'on':''}" onclick="x3go('${k}')">${i}<span>${l}</span>${k=='preventivo'&&n?`<em class="x-badge">${n}</em>`:''}</button>`).join('');
  $('#x-dnav').innerHTML=T.map(([k,l])=>`<button class="${k==view?'on':''}" onclick="x3go('${k}')">${l}${k=='preventivo'&&n?` (${n})`:''}</button>`).join('');
  let lg=$('#x-lang');if(!lg){lg=document.createElement('div');lg.id='x-lang';lg.className='x-lang';$('#x-lock').parentNode.insertBefore(lg,$('#x-lock'))}
  lg.innerHTML=`<button class="${LANG=='it'?'on':''}" onclick="x3lang('it')" aria-label="Italiano">IT</button><button class="${LANG=='en'?'on':''}" onclick="x3lang('en')" aria-label="English">EN</button>`;
@@ -1435,7 +1438,7 @@ function heroPlay(){const v=document.querySelector('.x-hmov');if(!v)return;v.mut
 ['pointerdown','touchend','keydown','scroll','visibilitychange','pageshow'].forEach(e=>(e=='visibilitychange'?document:window).addEventListener(e,()=>{const v=document.querySelector('.x-hmov');if(v&&v.paused&&!document.hidden){const p=v.play();if(p&&p.catch)p.catch(()=>{})}},{passive:true}));
 function reveal(){const els=document.querySelectorAll('.x-rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});els.forEach(e=>io.observe(e))}
-const foot=()=>`<div class="x-foot"><div class="x-fnav">${[['chi-siamo',$t('Chi siamo','About us')],['festival','Trapani Film Festival'],['lavora',$t('Lavora con noi','Work with us')]].map(([k,l])=>`<button onclick="x3go('${k}')">${l}</button>`).join('')}</div>${mk()}<div>${E(CO.rs)}</div>${CO.sede?`<div>${$t('Sede legale','Registered office')}: ${E(CO.sede)}</div>`:''}${CO.piva?`<div>${$t('P.IVA','VAT no.')} ${E(CO.piva)}${CO.rea?' · REA '+E(CO.rea):''}</div>`:''}${CO.pec?`<div>PEC <a href="mailto:${CO.pec}">${E(CO.pec)}</a></div>`:''}<div>${CO.sedi.join(' · ')}</div><div style="margin-top:6px">© ${new Date().getFullYear()} · <a href="${CO.web}" target="_blank" rel="noopener">3pointsproductions.com</a></div></div>`;
+const foot=()=>`<div class="x-foot"><div class="x-fnav">${[['chi-siamo',$t('Chi siamo','About us')],['lavora',$t('Lavora con noi','Work with us')]].map(([k,l])=>`<button onclick="x3go('${k}')">${l}</button>`).join('')}</div>${mk()}<div>${E(CO.rs)}</div>${CO.sede?`<div>${$t('Sede legale','Registered office')}: ${E(CO.sede)}</div>`:''}${CO.piva?`<div>${$t('P.IVA','VAT no.')} ${E(CO.piva)}${CO.rea?' · REA '+E(CO.rea):''}</div>`:''}${CO.pec?`<div>PEC <a href="mailto:${CO.pec}">${E(CO.pec)}</a></div>`:''}<div>${CO.sedi.join(' · ')}</div><div style="margin-top:6px">© ${new Date().getFullYear()} · 3pointsproductions.com</div></div>`;
 
 /* CHI SIAMO */
 const PG={fond:'assets/18d09f890a42ec9e75e86182aaba93ad.jpg',tea:'assets/40bddf3d45deeb967390c9b50779b36b.jpg',seg:'assets/2fa37b935029538e57b01d9cb71ba39f.jpg',ari:'assets/87ea0d087e31b09ec40599265f3a79b9.jpg'};
@@ -1459,7 +1462,7 @@ const tfGo=id=>{const e=document.getElementById('tf-'+id);if(e)e.scrollIntoView(
 function vFest(){const N=[['chi',$t('Il Festival','The Festival')],['ed',$t('Le edizioni','The editions')],['rete',$t('Rete e valore','Network and value')],['2027',$t('2027','2027')],['team',$t('Chi lo realizza','The team')]];
 return `<section class="x-fhero"><img src="assets/e53732aaecff69cbb054aa75fadf56c7.jpg" alt="${$t('Il taglio del nastro della quarta edizione al Cine Teatro Ariston','Ribbon-cutting of the fourth edition at the Cine Teatro Ariston')}"><div class="x-wrap"><div class="x-eye">${$t('Prodotto da 3 Points Productions SRLS','Produced by 3 Points Productions SRLS')}</div><h2 class="x-h2">${$t('Che cos’è il Trapani Film Festival','What is the Trapani Film Festival')}</h2><p class="x-p" style="margin:0">${$t('Quattro edizioni di cinema, dal 2023 al 2026, e la quinta in arrivo dal 15 al 17 ottobre 2027.','Four editions of cinema, from 2023 to 2026, with the fifth coming on 15-17 October 2027.')}</p></div></section>
  <div class="x-wrap"><nav class="x-chips tf-nav" aria-label="${$t('Sezioni della pagina','Page sections')}">${N.map(([k,l])=>`<button class="x-chip" onclick="tfGo('${k}')">${l}</button>`).join('')}</nav><div id="tf">${TFF_DOC[LANG=='en'?'en':'it']}</div>
- <div class="tf-end"><div class="x-h3">${$t('Costruiamo insieme la prossima edizione','Let’s build the next edition together')}</div><div class="x-cta" style="margin-top:16px"><button class="x-btn" onclick="window.__job='partner';x3go('lavora')">${$t('Collabora con noi','Get involved')}</button><a class="x-btn gh" href="https://www.trapanifilmfestival.com/" target="_blank" rel="noopener">${$t('Sito del Festival ↗','Festival website ↗')}</a><a class="x-btn gh" href="https://www.instagram.com/trapanifilmfestival/" target="_blank" rel="noopener">Instagram ↗</a></div></div></div>${foot()}`}
+ <div class="tf-end"><div class="x-h3">${$t('Costruiamo insieme la prossima edizione','Let’s build the next edition together')}</div><div class="x-cta" style="margin-top:16px"><button class="x-btn" onclick="window.__job='partner';x3go('lavora')">${$t('Collabora con noi','Get involved')}</button><a class="x-btn gh" href="https://www.instagram.com/trapanifilmfestival/" target="_blank" rel="noopener">Instagram ↗</a></div></div></div>${foot()}`}
 
 /* LAVORA CON NOI — modulo che arriva via email */
 const MAIL_API='https://formsubmit.co/ajax/'+CO.mail;
@@ -1620,14 +1623,14 @@ function toast(t){const o=$('.x-toast');if(o)o.remove();const d=document.createE
 
 /* PROGETTI */
 const GR=['#2a2a2a,#0a0a0a','#1c1c1c,#050505','#333,#0b0b0b','#222,#000','#2e2e2e,#090909','#181818,#030303'];
-function poster(p,i){const j=PROJ.indexOf(p);const src=p.pic||(STANDALONE?p.img:'');return `<div class="x-po2 x-rv" onclick="x3pj(${j})"><div class="ph${p.fit=='contain'?' ct':''}">${src?`<img src="${E(src)}" alt="${E(p.t)}" loading="lazy">`:''}${p.v?`<span class="pl">${IC.play}</span>`:''}</div><div class="in"><span class="ty">${E(pj(p,'ty'))}${p.y?' · '+E(p.y):''}</span><h4>${E(p.t)}</h4><small>${E(pj(p,'st'))}</small></div></div>`}
+function poster(p,i){const j=PROJ.indexOf(p);const src=p.pic||(STANDALONE?p.img:'');return `<div class="x-po2 x-rv" onclick="${/^trapani-film-festival/.test(p.u)?`x3go('festival')`:`x3pj(${j})`}"><div class="ph${p.fit=='contain'?' ct':''}">${src?`<img src="${E(src)}" alt="${E(p.t)}" loading="lazy">`:''}${p.v?`<span class="pl">${IC.play}</span>`:''}</div><div class="in"><span class="ty">${E(pj(p,'ty'))}${p.y?' · '+E(p.y):''}</span><h4>${E(p.t)}</h4><small>${E(pj(p,'st'))}</small></div></div>`}
 function vProj(){const tys=['Tutti',...new Set(PROJ.map(p=>p.ty))];window.__pf=window.__pf||'Tutti';const L=PROJ.filter(p=>__pf=='Tutti'||p.ty==__pf);
- return `<div class="x-wrap"><div class="x-hd"><div class="x-eye">Portfolio</div><h2 class="x-h2">${$t('I nostri progetti','Our projects')}</h2><div class="x-sync"><i></i>${$t('Sincronizzato con','Synced with')} 3pointsproductions.com · ${SYNC.split('-').reverse().join('/')}</div></div>
+ return `<div class="x-wrap"><div class="x-hd"><div class="x-eye">Portfolio</div><h2 class="x-h2">${$t('I nostri progetti','Our projects')}</h2></div>
  <div class="x-chips">${tys.map(t=>`<button class="x-chip ${__pf==t?'on':''}" onclick="window.__pf='${jsq(t)}';x3go('portfolio')">${E(tyL(t))}</button>`).join('')}</div>
- <div class="x-pj">${L.map(poster).join('')}</div><p style="text-align:center;margin:28px 0"><a class="x-btn gh" href="${CO.web}/portfolio" target="_blank" rel="noopener">${$t('Portfolio completo sul sito ↗','Full portfolio on our website ↗')}</a></p></div>${foot()}`}
+ <div class="x-pj">${L.map(poster).join('')}</div><div style="height:34px"></div></div>${foot()}`}
 window.x3reel=()=>{const v=document.getElementById('x-reelv');if(!v)return;v.scrollIntoView({behavior:'smooth',block:'center'});try{v.muted=false;const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
 window.x3pj=j=>{const p=PROJ[j];sheet(`${p.pic?`<div class="x-shimg${p.fit=='contain'?' ct':''}"><img src="${E(p.pic)}" alt=""></div>`:''}<button class="x-x" onclick="x3close()">×</button><div class="x-eye">${E(pj(p,'ty'))}${p.y?' · '+E(p.y):''}</div><h3 class="x-h2" style="font-size:34px">${E(p.t)}</h3><p class="x-mu" style="margin-top:-4px">${E(pj(p,'st'))}</p>
- <p class="x-p">${E(pj(p,'d'))}</p><p class="x-mu"><b style="color:#fff">${$t('Ruolo 3PP:','3PP role:')}</b> ${E(pj(p,'r'))}</p><div class="x-acts">${p.v?`<a class="x-btn" href="${E(p.v)}" target="_blank" rel="noopener">${IC.play}${$t('Guarda il video','Watch the video')}</a>`:''}${p.ns?'':`<a class="x-btn gh" href="${CO.web}/portfolio/${E(p.u)}" target="_blank" rel="noopener">${$t('Scheda sul sito ↗','Page on our website ↗')}</a>`}</div>`)};
+ <p class="x-p">${E(pj(p,'d'))}</p><p class="x-mu"><b style="color:#fff">${$t('Ruolo 3PP:','3PP role:')}</b> ${E(pj(p,'r'))}</p><div class="x-acts">${p.v?`<a class="x-btn" href="${E(p.v)}" target="_blank" rel="noopener">${IC.play}${$t('Guarda il video','Watch the video')}</a>`:''}</div>`)};
 
 /* CONTATTI */
 function vCont(){return `<div class="x-wrap"><div class="x-hd"><div class="x-eye">${$t('Contatti','Contact')}</div><h2 class="x-h2">${$t('Parliamo del tuo progetto','Let\'s talk about your project')}</h2><p class="x-mu" style="margin:0">${$t('Rispondiamo in giornata. Per un preventivo dettagliato usa il listino.','We reply the same day. For a detailed quote, use the rate card.')}</p></div>
@@ -1635,7 +1638,6 @@ function vCont(){return `<div class="x-wrap"><div class="x-hd"><div class="x-eye
  <a class="x-row" href="${waLink($t('Ciao 3 Points Productions! ','Hi 3 Points Productions! '))}" target="_blank" rel="noopener"><span class="x-ic" style="background:#25d36622;color:#25d366">${IC.wa}</span><div><b>WhatsApp</b><span>${CO.tel}</span></div><span class="go">→</span></a>
  <a class="x-row" href="tel:+${CO.telRaw}"><span class="x-ic">${IC.phone}</span><div><b>${$t('Telefono','Phone')}</b><span>${CO.tel}</span></div><span class="go">→</span></a>
  <a class="x-row" href="mailto:${CO.mail}"><span class="x-ic">${IC.mail}</span><div><b>Email</b><span>${CO.mail}</span></div><span class="go">→</span></a>
- <a class="x-row" href="${CO.web}" target="_blank" rel="noopener"><span class="x-ic">${IC.web}</span><div><b>${$t('Sito web','Website')}</b><span>www.3pointsproductions.com</span></div><span class="go">↗</span></a>
  <a class="x-row" href="${CO.maps}" target="_blank" rel="noopener"><span class="x-ic">${IC.pin}</span><div><b>${$t('Sedi','Offices')}</b><span>${CO.sedi.join(' · ')}</span></div><span class="go">↗</span></a></div>
  <div class="x-grp" style="margin-top:28px">${$t('Seguici','Follow us')}</div><div class="x-soc">${CO.social.map(([n,u])=>`<a class="x-btn gh sm" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
  <div class="x-card" style="margin-top:28px"><div class="x-h3">${$t('Scrivici al volo','Quick message')}</div><p class="x-mu">${$t('Lascia nome, contatto e due righe sul progetto.','Leave your name, contact and a couple of lines about your project.')}</p><div class="x-f" style="margin-top:10px">

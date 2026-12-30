@@ -6,6 +6,8 @@
   var VECCHIE={'/pages/about':'chi-siamo','/pages/work-with-us':'lavora','/pages/trapani-film-festival':'festival'};
   var d=document,L=location,path=L.pathname.replace(/\/+$/,'')||'/';
   if(window.__sito3pp)return;window.__sito3pp=1;
+  /* il vecchio portfolio (elenco e schede) porta ai progetti nuovi; le edizioni del Festival alla sua pagina */
+  if(/^\/portfolio(\/|$)/.test(path))VECCHIE[path]=/^\/portfolio\/.*trapani-?film/.test(path)?'festival':'portfolio';
   if(VECCHIE[path]){L.replace('/#'+VECCHIE[path]);return}
   var home=path==='/',lang='it';
   try{lang=localStorage.getItem('pp_lang')==='en'?'en':'it'}catch(e){}
@@ -29,9 +31,9 @@
   function sez(){var h=L.hash.slice(1);return SEZ.indexOf(h)>-1?h:'home'}
   var bar,vista;
   function barra(){
-    var V=[['chi-siamo',t('Chi siamo','About us')],['lavora',t('Lavora con noi','Work with us')],['festival','Festival']];
+    var V=[['chi-siamo',t('Chi siamo','About us')],['lavora',t('Lavora con noi','Work with us')]];
     bar.setAttribute('aria-label',t('Altre pagine','More pages'));
-    bar.innerHTML=V.map(function(v){return '<a href="/#'+v[0]+'"'+(v[0]===vista?' class="on" aria-current="page"':'')+'>'+v[1]+'</a>'}).join('')+'<a href="/blog">Blog</a>';
+    bar.innerHTML=V.map(function(v){return '<a href="/#'+v[0]+'"'+(v[0]===vista?' class="on" aria-current="page"':'')+'>'+v[1]+'</a>'}).join('');
   }
   function apriApp(){
     if(d.getElementById('pp-app'))return;
@@ -59,7 +61,7 @@
    '3-points-productions':[['3 Points Productions','Benvenuti sul nostro nuovo sito: qui trovate gli aggiornamenti sui nostri progetti.','Contatti: +39 389 614 4413 · +1 (716) 563-0221 · <a href="mailto:points3productions@gmail.com">points3productions@gmail.com</a>'],['3 Points Productions','Welcome to our new website: here you will find updates on our projects.','Contact us: +39 389 614 4413 · +1 (716) 563-0221 · <a href="mailto:points3productions@gmail.com">points3productions@gmail.com</a>']]
   };
   function paginaFabrik(){
-    var voci=[['/#listino',t('Listino','Rates')],['/#preventivo',t('Preventivo','Quote')],['/#portfolio',t('Progetti','Projects')],['/#scuole',t('Scuole','Schools')],['/#contatti',t('Contatti','Contact')],['/#chi-siamo',t('Chi siamo','About us')],['/#lavora',t('Lavora con noi','Work with us')],['/#festival','Festival'],['/blog','Blog']];
+    var voci=[['/#listino',t('Listino','Rates')],['/#preventivo',t('Preventivo','Quote')],['/#portfolio',t('Progetti','Projects')],['/#festival','Trapani Film Festival'],['/#scuole',t('Scuole','Schools')],['/#contatti',t('Contatti','Contact')],['/#chi-siamo',t('Chi siamo','About us')],['/#lavora',t('Lavora con noi','Work with us')]];
     d.querySelectorAll('.main-header .menu').forEach(function(u){
       u.innerHTML=voci.map(function(v){return '<li><a href="'+v[0]+'">'+v[1]+'</a></li>'}).join('')
       +'<li class="pp-l"><button type="button" data-l="it" aria-pressed="'+(lang==='it')+'" aria-label="Italiano">IT</button><button type="button" data-l="en" aria-pressed="'+(lang==='en')+'" aria-label="English">EN</button></li>';
